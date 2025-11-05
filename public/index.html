@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A³ Brownies & Cupcakes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container-nav">
+            <button class="menu-toggle" id="menu-toggle">☰</button>
+            <div class="logo">
+                <div class="logo-circle">
+                    <span class="logo-text">A³</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Menu</a></li>
+                <li><a href="#" class="cart-link" id="cart-btn">Cart (<span id="cart-count">0</span>)</a></li>
+                <li><a href="admin.html" class="admin-link">🛡️ Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="logo-circle-large">
+                    <span class="logo-text-large">A³</span>
+                    <p class="logo-subtext">HOME MADE</p>
+                </div>
+                <h1 class="hero-title">A³ Brownies <span class="ampersand">&</span> Cupcakes</h1>
+                <p class="hero-subtitle">Handcrafted fudgy brownies and heavenly cupcakes baked with love.<br>
+                Order online, pick a size, and we'll deliver delight.</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-primary">Shop Menu</a>
+                    <a href="#contact" class="btn btn-secondary">Our Story</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="brownie-image-placeholder">🍫</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">Our Menu</h2>
+            <p class="section-subtitle">Choose from our handcrafted selection. Click a brownie to add to cart.</p>
+            
+            <!-- Category Tabs -->
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="all">All</button>
+                <button class="category-tab" data-category="Classic Brownies">Classic Brownies</button>
+                <button class="category-tab" data-category="Eggless Brownies">Eggless Brownies</button>
+                <button class="category-tab" data-category="Healthy Options">Healthy Options</button>
+                <button class="category-tab" data-category="Specialty Brownies">Specialty Brownies</button>
+                <button class="category-tab" data-category="Special Occasions">Special Occasions</button>
+            </div>
+
+            <div id="brownie-grid" class="brownie-grid"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Ready to satisfy your brownie cravings? Reach out to us!</p>
+            <div class="contact-card">
+                <div class="social-icons">
+                    <a href="#" class="social-icon">📱</a>
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">✉️</a>
+                    <a href="#" class="social-icon">📞</a>
+                </div>
+                <h3 class="contact-phone">9894020289 / 8778791522</h3>
+                <p>Available 9 AM - 9 PM daily</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content product-modal">
+            <button class="close-modal-btn">&times;</button>
+            <div class="product-detail">
+                <div class="product-image-container">
+                    <div id="modal-product-image" class="modal-brownie-img">🍫</div>
+                </div>
+                <div class="product-info-detail">
+                    <h2 id="modal-product-name"></h2>
+                    <p id="modal-product-description"></p>
+                    <div class="product-ingredients">
+                        <strong>Ingredients:</strong> <span id="modal-product-ingredients"></span>
+                    </div>
+                    <div class="product-weight-select">
+                        <label for="weight-select">Select Weight:</label>
+                        <select id="weight-select">
+                            <option value="250gm">250gm - ₹<span class="price-250">0</span></option>
+                            <option value="500gm">500gm - ₹<span class="price-500">0</span></option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary btn-add-to-cart-modal" id="add-to-cart-modal">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content cart-modal">
+            <button class="close-modal-btn close-cart">&times;</button>
+            <h2>Order Summary</h2>
+            <div id="cart-items" class="cart-items-list"></div>
+            <div class="cart-summary">
+                <div class="cart-total-line">
+                    <span>Items (<span id="cart-items-count">0</span>)</span>
+                    <span>₹<span id="cart-subtotal">0</span></span>
+                </div>
+                <div class="cart-total-final">
+                    <strong>Total</strong>
+                    <strong>₹<span id="cart-total">0</span></strong>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-block" id="checkout-btn">Proceed to Checkout</button>
+            <button class="btn btn-secondary btn-block" id="continue-shopping">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content checkout-modal">
+            <button class="close-modal-btn close-checkout">&times;</button>
+            <h2>🛒 Checkout Details</h2>
+            <p class="checkout-subtitle">📋 Please review your order and provide delivery details</p>
+            
+            <div class="checkout-section">
+                <h3>📦 Order Summary</h3>
+                <div id="checkout-items" class="checkout-items-list"></div>
+                <div class="checkout-total-box">
+                    <span>💰 Total Amount</span>
+                    <strong>₹<span id="checkout-total">0</span></strong>
+                </div>
+            </div>
+
+            <div class="checkout-section">
+                <h3>👤 Customer Details</h3>
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label for="customer-name">Name *</label>
+                        <input type="text" id="customer-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-email">Email *</label>
+                        <input type="email" id="customer-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-phone">Phone *</label>
+                        <input type="tel" id="customer-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-address">Delivery Address *</label>
+                        <textarea id="customer-address" rows="3" required></textarea>
+                    </div>
+                    <div class="checkout-buttons">
+                        <button type="button" class="btn btn-secondary" id="back-to-cart">← Back to Cart</button>
+                        <button type="submit" class="btn btn-primary">🛒 Proceed to Confirmation</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Chat Button -->
+    <a href="https://wa.me/919894020289" class="whatsapp-btn" target="_blank">
+        💬 Chat with us
+    </a>
+
+    <script src="main.js"></script>
+</body>
+</html>
